@@ -304,7 +304,7 @@ const categoryFilter = document.getElementById("categoryFilter");
 const productSummary = document.getElementById("productSummary")
 
 class Produk {
-    constructor(nama, harga) {
+    constructor(nama, harga, deskripsi) {
         this.nama = nama;
         this.harga = harga;
         this.deskripsi = deskripsi;
@@ -319,13 +319,13 @@ class Produk {
     }
 
     static formatRupiah(harga) {
-        return "Rp " + this.harga.toLocaleString("id-ID");
+        return "Rp " + harga.toLocaleString("id-ID");
     }
 }
 
 class ProdukAlatTulis extends Produk {
-    constructor(nama, harga, kategori, stok, gambar) {
-        super(nama, harga);
+    constructor(nama, harga, deskripsi, kategori, stok, gambar) {
+        super(nama, harga, deskripsi);
         this.kategori = kategori;
         this.stok = stok;
         this.gambar = gambar;
@@ -341,9 +341,11 @@ class ProdukAlatTulis extends Produk {
 function renderProducts(productList) {
     productContainer.innerHTML = "";
 
+    productSummary.innerText = "Jumlah produk: " + productList.length;
+
     if (productList.length === 0) {
         productContainer.innerHTML = "<p>Produk tidak ditemukan.</p>";
-    return;
+        return;
 }
 
 productList.forEach(product => {
@@ -353,6 +355,7 @@ productList.forEach(product => {
     const dataProduk  = new ProdukAlatTulis(
         product.nama,
         product.harga,
+        product.deskripsi,
         product.kategori,
         product.stok,
         product.gambar,
@@ -360,26 +363,18 @@ productList.forEach(product => {
 
     card.innerHTML = `
         <img src="${dataProduk.gambar}" alt="${dataProduk.nama}">
-        <span class="badge">${product.kategori.toUpperCase()}</span>
+        <span class="badge">${dataProduk.kategori.toUpperCase()}</span>
         <h3>${dataProduk.nama}</h3>
         <p class="price">${dataProduk.tampilkanHarga()}</p>
     
         <div class="detail-text" id="detail-${product.id}" style="display:none;">
-            <p>${product.deskripsi}</p>
-            <p>Kategori: ${dataProduk.kategori}</p>
-            <p>Stok: ${dataProduk.stok}</p>
+        ${dataProduk.tampilkanInfo()}
         </div>
     <div class="card-actions">
             <button class="detail-btn" onclick="lihatDetail(${product.id})">
                 Lihat Detail
             </button>
-
-            <div class="counter">
-                <button onclick="kurang(${product.id})">-</button>
-                <span id="angka-${product.id}">0</span> 
-                <button onclick="tambah(${product.id})">+</button>
-            </div>
-    </div>
+        </div>
     `;
 
     productContainer.appendChild(card);
@@ -435,24 +430,19 @@ class Penghitung {
     }
 }
 
-const PenghitungProduk = {};
-function tambah(id) {
-    if (!PenghitungProduk[id]) {
-        PenghitungProduk[id] = new Penghitung();
-    }
+const penghitung = new Penghitung();
 
-    const angka = document.getElementById("angka-" + id);
-    angka.innerText = PenghitungProduk[id].tambah();
-}
+const angka = document.getElementById("angka");
+const tombolTambah = document.getElementById("tambah");
+const tombolKurang = document.getElementById("kurang");
 
-function kurang(id) {
-    if (!PenghitungProduk[id]) {
-        PenghitungProduk[id] = new Penghitung();
-    }
+tombolTambah.addEventListener("click", function() {
+    angka.innerText = penghitung.tambah();
+});
 
-    const angka = document.getElementById("angka-" + id);
-    angka.innerText = PenghitungProduk[id].kurang();
-}
 
+tombolKurang.addEventListener("click", function() {
+    angka.innerText = penghitung.kurang();
+});
 renderProducts(product);
 
