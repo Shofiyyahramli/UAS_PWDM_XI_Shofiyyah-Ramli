@@ -301,14 +301,24 @@ const product = [
 const productContainer = document.getElementById("productContainer");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
+const productSummary = document.getElementById("productSummary")
 
 class Produk {
     constructor(nama, harga) {
         this.nama = nama;
         this.harga = harga;
+        this.deskripsi = deskripsi;
     }
 
     tampilkanHarga() {
+        return "Rp " + this.harga.toLocaleString("id-ID");
+    }
+
+    tampilkanInfo() {
+        return this.deskripsi;
+    }
+
+    static formatRupiah(harga) {
         return "Rp " + this.harga.toLocaleString("id-ID");
     }
 }
@@ -320,8 +330,14 @@ class ProdukAlatTulis extends Produk {
         this.stok = stok;
         this.gambar = gambar;
     }
-}
 
+    tampilkanInfo() {
+    return `<p>${this.deskripsi}</p>
+            <p>kategori: ${this.kategori}</p>
+            <p>Stok: ${this.stok}</p>`;
+
+}
+}
 function renderProducts(productList) {
     productContainer.innerHTML = "";
 
