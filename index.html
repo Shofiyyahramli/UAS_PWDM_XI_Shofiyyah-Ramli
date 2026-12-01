@@ -8,7 +8,7 @@
 </head>
 <body>
     <header>
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Navigasi utama">
            <div class="logo"> 
             <img src="assets/logo smart.png" alt="Logo Smart Stationery">
             <h2>SMART STATIONERY</h2>
@@ -42,8 +42,9 @@
             <input
             type="text"
             id="searchInput"
-            placeholder="Cari nama produk...">
-            <select id="categoryFilter">
+            placeholder="Cari nama produk..."
+            aria-label="Cari nama alat tulis">
+            <select id="categoryFilter" aria-label="Filter kategori alat tulis"> 
                 <option value="all">Semua Kategori</option>
                 <option value="alat tulis">Alat Tulis</option>
                 <option value="kertas dan dokumen">Kertas dan Dokumen</option>
@@ -61,9 +62,9 @@
             <p>Gunakan tombol berikut untuk latihan berhitung.</p>
 
             <div class="counter">
-                <button id="kurang">-</button>
+                <button type="button" id="kurang">-</button>
                 <span id="angka">0</span>
-                <button id="tambah">+</button>
+                <button type="button" id="tambah">+</button>
             </div>
         </section>
 
@@ -78,9 +79,9 @@
         <div class="footer-content">
             <div class="footer-info">
                 <h3>SMART STATIONERY</h3>
-                <P>
+                <p>
                     Media informasi berbagai perlengkapan sekolah dan alat tulis.
-                </P>
+                </p>
             </div>
             <div class="footer-nav">
                 <h4>Navigasi</h4>

@@ -301,7 +301,7 @@ const product = [
 const productContainer = document.getElementById("productContainer");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
-const productSummary = document.getElementById("productSummary")
+const productSummary = document.getElementById("productSummary");
 
 class Produk {
     constructor(nama, harga, deskripsi) {
@@ -311,7 +311,7 @@ class Produk {
     }
 
     tampilkanHarga() {
-        return "Rp " + this.harga.toLocaleString("id-ID");
+        return Produk.formatRupiah(this.harga);
     }
 
     tampilkanInfo() {
@@ -324,19 +324,31 @@ class Produk {
 }
 
 class ProdukAlatTulis extends Produk {
-    constructor(nama, harga, deskripsi, kategori, stok, gambar) {
+    constructor(nama, harga,deskripsi, kategori, stok, gambar, dataProduk) {
         super(nama, harga, deskripsi);
         this.kategori = kategori;
         this.stok = stok;
         this.gambar = gambar;
+        this.dataProduk = dataProduk;
     }
 
     tampilkanInfo() {
-    return `<p>${this.deskripsi}</p>
-            <p>kategori: ${this.kategori}</p>
-            <p>Stok: ${this.stok}</p>`;
+        return `<p>${this.deskripsi}</p>
+                <p>Kategori: ${this.kategori}</p>
+                <p>Stok: ${this.stok}</p>`;
+    }
 
-}
+    tambahStok() {
+        this.dataProduk.stok++;
+        this.stok = this.dataProduk.stok;
+    }
+
+    kurangStok() {
+        if (this.dataProduk.stok > 0) {
+            this.dataProduk.stok --;
+            this.stok = this.dataProduk.stok;
+        }
+    }
 }
 function renderProducts(productList) {
     productContainer.innerHTML = "";
@@ -349,7 +361,7 @@ function renderProducts(productList) {
 }
 
 productList.forEach(product => {
-    const card = document.createElement("div");
+    const card = document.createElement("article");
     card.className = "card";
 
     const dataProduk  = new ProdukAlatTulis(
@@ -359,6 +371,7 @@ productList.forEach(product => {
         product.kategori,
         product.stok,
         product.gambar,
+        product
     );
 
     card.innerHTML = `
@@ -370,6 +383,14 @@ productList.forEach(product => {
         <div class="detail-text" id="detail-${product.id}" style="display:none;">
         ${dataProduk.tampilkanInfo()}
         </div>
+
+    <div class="stock-control">
+    <p>Stok: ${dataProduk.stok}</p>
+
+    <button onclick="ubahStok(${product.id}, 'kurang')">-</button>
+    <button onclick="ubahStok(${product.id}, 'tambah')">+</button>
+</div>
+
     <div class="card-actions">
             <button class="detail-btn" onclick="lihatDetail(${product.id})">
                 Lihat Detail
@@ -391,6 +412,27 @@ function lihatDetail(id) {
     }
 }
 
+function ubahStok(id, aksi) {
+    const item = product.find(product => product.id === id);
+
+    const dataProduk = new ProdukAlatTulis(
+        item.nama,
+        item.harga,
+        item.deskripsi,
+        item.kategori,
+        item.stok,
+        item.gambar,
+        item
+    );
+
+    if (aksi === "tambah") {
+        dataProduk.tambahStok();
+    } else {
+        dataProduk.kurangStok();
+    }
+
+    filterProducts();
+}
 function filterProducts() {
     const searchTerm = searchInput.value.toLowerCase();
     const selectedCategory = categoryFilter.value.toLowerCase();
@@ -412,21 +454,23 @@ searchInput.addEventListener("input", filterProducts);
 categoryFilter.addEventListener("change", filterProducts);
 
 class Penghitung {
+    #angka = 0;
+
     constructor() {
-        this.angka = 0;
+        this.#angka = 0;
     }
 
     tambah() {
-        this.angka++;
-        return this.angka;
+        this.#angka++;
+        return this.#angka;
     }
     
     kurang(){
-        if (this.angka > 0) {
-            this.angka--;
+        if (this.#angka > 0) {
+            this.#angka--;
         }
 
-        return this.angka;
+        return this.#angka;
     }
 }
 
@@ -445,4 +489,3 @@ tombolKurang.addEventListener("click", function() {
     angka.innerText = penghitung.kurang();
 });
 renderProducts(product);
-

@@ -128,12 +128,14 @@ body {
 }
 
 .product-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     gap: 20px;
 }
 
 .card {
+    width: 30%;
+    min-width: 250px;
     background-color: #ffffff;
     border: 1px solid #d1d5db;
     border-radius: 8px;
@@ -305,8 +307,8 @@ body {
 .menu {
     gap: 15px;
  }
-.product-grid {
-    grid-template-columns: repeat(2, 1fr);
+.product-grid .card {
+  width: 47%;
  }
 .footer-content {
     flex-direction: column;
@@ -315,8 +317,8 @@ body {
 }
 
 @media (max-width: 480px) {
- .product-grid {
-    grid-template-columns: 1fr;
+ .product-grid .card {
+    width: 100%;
  }
 .control-panel {
     flex-direction: column;
@@ -335,4 +337,27 @@ font-size: 28px;
     width: 150px;
     height: 80px;
     object-fit: contain;
+}
+
+.stock-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.stock-control p {
+    margin-right: auto;
+    font-weight: bold;
+}
+
+.stock-control button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background-color: #2d6a4f;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 5px;
 }
