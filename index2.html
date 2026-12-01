@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Stationery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+           <div class="logo"> 
+            <img src="assets/logo smart.png" alt="Logo smart "
+            class="logo">
+           </div>
+        <h2 class="logo">SMART STATIONERY</h2>
+        <ul class="menu">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#katalog">Katalog</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+        </ul>
+    </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="beranda">
+            <span class="badge">Katalog Alat Tulis</span>
+            <h1>
+                Temukan Perlengkapan
+                <span class="highlight">Sekolah Favoritmu</span>
+            </h1>
+            <p>
+                Temukan alat tulis yang tepat untuk menemani aktivitas belajarmu. Jelajahi berbagai pilihan perlengkapan sekolah dengan mudah.
+            </p>
+            <a href="#katalog" class="btn">Lihat Katalog</a>
+        </section>
+        <section class="container" id="katalog">
+        <div class="section-title">
+            <h2>Katalog Produk</h2>
+            <p>Berbagai perlengkapan untuk kegiatan belajarmu.</p>
+        </div>
+        <div class="control-panel">
+            <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari nama produk...">
+            <select id="categoryFilter">
+                <option value="all">Semua Kategori</option>
+                <option value="alat tulis">Alat Tulis</option>
+                <option value="kertas dan dokumen">Kertas dan Dokumen</option>
+                <option value="alat pemotong dan perekat">Alat Pemotong dan Perekat</option>
+                <option value="perlengkapan menggambar">Perlengkapan Menggambar</option>
+                <option value="perlengkapan meja">Perlengkapan Meja</option>
+            </select>
+        </div>
+        <div id="productContainer" class="product-grid"></div>
+        </section>
+        
+        <section class="about container" id="tentang">
+        <h2>Tentang Smart Stationery</h2>
+        <p>
+            Smart Stationery merupakan website informasi katalog alat tulis yang menampilkan nama produk, kategori, harga, dan informasi tambahan produk.
+        </p>
+    </section>
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>SMART STATIONERY</h3>
+                <P>
+                    Media informasi berbagai perlengkapan sekolah dan alat tulis.
+                </P>
+            </div>
+            <div class="footer-nav">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#katalog">Katalog</a></li>
+                    <li><a href="#tentang">Tentang</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copyright">
+            &copy; 2026 Smart Stationery. Proyek UAS Kelas XI RPL 
+        </p>
+    </footer>
+    <script src="script2.js"></script>
+</body>
+</html> 
